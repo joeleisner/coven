@@ -49,19 +49,8 @@ export type $OnOptions<
 export function $on<
 	TDetail extends unknown | never = never,
 	TEvent = [TDetail] extends [never] ? Event : CustomEvent<TDetail>,
->(
-	element: EventTarget,
-	{
-		type,
-		callback,
-		signal,
-	}: $OnOptions<TDetail, TEvent>,
-): void {
-	element.addEventListener(
-		type,
-		callback as EventListenerOrEventListenerObject,
-		{ signal },
-	);
+>(element: EventTarget, { type, callback, signal }: $OnOptions<TDetail, TEvent>): void {
+	element.addEventListener(type, callback as EventListenerOrEventListenerObject, { signal });
 }
 
 export default $on;

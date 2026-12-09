@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assert, assertEquals } from '@std/assert';
+import { assert, assertEquals } from '../_test/assert.ts';
 import { $morph } from './$morph.ts';
 
 test('$morph creates a ResizeObserver', () => {

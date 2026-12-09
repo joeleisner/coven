@@ -44,10 +44,7 @@ function findDeclarativeTemplate(component: Element): HTMLTemplateElement | null
  * charms.$shdw(el, '<button part="btn">click</button>');
  * ```
  */
-export function $shdw(
-	component: Element,
-	html?: HTMLTemplateElement | string,
-): ShadowRoot {
+export function $shdw(component: Element, html?: HTMLTemplateElement | string): ShadowRoot {
 	if (component.shadowRoot) return component.shadowRoot;
 
 	const declarative = html === undefined ? findDeclarativeTemplate(component) : null;

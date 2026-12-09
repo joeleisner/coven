@@ -21,11 +21,7 @@
  * });
  * ```
  */
-export function $wake(
-	_element: EventTarget,
-	callback: () => void,
-	signal?: AbortSignal,
-): void {
+export function $wake(_element: EventTarget, callback: () => void, signal?: AbortSignal): void {
 	if (document.readyState !== 'loading') {
 		callback();
 	} else {

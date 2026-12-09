@@ -53,22 +53,13 @@ export type $AttrConfig<TValue extends $AttrValue> = {
  * });
  * ```
  */
-export function $attr<
-	TValue extends $AttrValue = string,
->(
+export function $attr<TValue extends $AttrValue = string>(
 	element: Element,
-	{
-		name,
-		value,
-		callback,
-	}: $AttrConfig<TValue>,
+	{ name, value, callback }: $AttrConfig<TValue>,
 ): TValue {
 	const signal = $bewitch(element);
 
-	const store = grimoire<$AttrGrimoire>(
-		element as GrimoireElement,
-		$ATTR_GRIMOIRE_SYMBOL,
-	);
+	const store = grimoire<$AttrGrimoire>(element as GrimoireElement, $ATTR_GRIMOIRE_SYMBOL);
 	store.names ??= new Set();
 	store.names.add(name);
 
@@ -160,10 +151,8 @@ export function $attr<
  * Returns the names of every attribute bound to the element via $attr.
  */
 $attr.list = (element: Element): string[] => [
-	...(grimoire<$AttrGrimoire>(
-		element as GrimoireElement,
-		$ATTR_GRIMOIRE_SYMBOL,
-	).names ?? new Set<string>()),
+	...(grimoire<$AttrGrimoire>(element as GrimoireElement, $ATTR_GRIMOIRE_SYMBOL).names ??
+		new Set<string>()),
 ];
 
 export default $attr;

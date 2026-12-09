@@ -1,5 +1,5 @@
 import { test } from './setup.ts';
-import { assert, assertEquals } from '@std/assert';
+import { assert, assertEquals } from './assert.ts';
 
 test('happy-dom is installed on globalThis', () => {
 	assert(typeof HTMLElement === 'function');

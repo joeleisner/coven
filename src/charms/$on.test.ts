@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assert, assertEquals } from '@std/assert';
+import { assert, assertEquals } from '../_test/assert.ts';
 import { $on } from './$on.ts';
 import { grimoire, type GrimoireElement } from '../grimoire.ts';
 
@@ -43,8 +43,5 @@ test('$on does not write to grimoire (it is a charm, not a hex)', () => {
 	const el = document.createElement('div');
 	$on(el, { type: 'click', callback: () => {} });
 	const symbols = Object.getOwnPropertySymbols(grimoire(el as GrimoireElement));
-	assert(
-		!symbols.some((s) => s.description === '$on'),
-		'expected no $on grimoire slot',
-	);
+	assert(!symbols.some((s) => s.description === '$on'), 'expected no $on grimoire slot');
 });

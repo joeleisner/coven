@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assert, assertEquals } from '@std/assert';
+import { assert, assertEquals } from '../_test/assert.ts';
 import { $shdw } from './$shdw.ts';
 import { $mut } from './$mut.ts';
 import { $bewitch } from './$bewitch.ts';
@@ -117,10 +117,7 @@ test('$shdw double-call does not multiply $mut listeners on the shadow root', ()
 test('$shdw hex bewitches the element (all hexes guarantee this)', () => {
 	const el = document.createElement('div');
 	$shdw(el, '<i></i>');
-	assert(
-		$bewitch.signal(el) !== undefined,
-		'element should be bewitched after $shdw hex',
-	);
+	assert($bewitch.signal(el) !== undefined, 'element should be bewitched after $shdw hex');
 });
 
 test('$shdw hex promotes a declarative shadow root and tracks its parts', () => {

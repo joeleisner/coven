@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assert, assertEquals } from '@std/assert';
+import { assert, assertEquals } from '../_test/assert.ts';
 import { $shdw } from './$shdw.ts';
 import { grimoire, type GrimoireElement } from '../grimoire.ts';
 
@@ -64,11 +64,7 @@ test('$shdw charm promotes a closed-mode declarative shadow template', () => {
 	const root = $shdw(el);
 	assertEquals(root.mode, 'closed');
 	assertEquals(root.querySelector('i')?.textContent, 'hidden');
-	assertEquals(
-		el.shadowRoot,
-		null,
-		'closed shadow roots are not exposed via the public getter',
-	);
+	assertEquals(el.shadowRoot, null, 'closed shadow roots are not exposed via the public getter');
 });
 
 test("$shdw charm falls back to today's behavior when there is no declarative template", () => {

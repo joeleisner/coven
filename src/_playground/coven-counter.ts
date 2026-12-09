@@ -10,10 +10,7 @@ $define(
 		declare count: number;
 
 		override setup(_signal: AbortSignal): void {
-			$shdw(
-				this,
-				`<button part="dec">-</button><slot></slot><button part="inc">+</button>`,
-			);
+			$shdw(this, `<button part="dec">-</button><slot></slot><button part="inc">+</button>`);
 		}
 
 		override connected(_signal: AbortSignal): void {

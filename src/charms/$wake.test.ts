@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assertEquals } from '@std/assert';
+import { assertEquals } from '../_test/assert.ts';
 import { $wake } from './$wake.ts';
 import { grimoire, type GrimoireElement } from '../grimoire.ts';
 
@@ -33,9 +33,13 @@ test('$wake passes an optional signal to the DOMContentLoaded listener', () => {
 	const el = document.createElement('div');
 	const ctrl = new AbortController();
 	let ran = false;
-	$wake(el, () => {
-		ran = true;
-	}, ctrl.signal);
+	$wake(
+		el,
+		() => {
+			ran = true;
+		},
+		ctrl.signal,
+	);
 	// readyState === 'complete' in happy-dom, so callback still runs immediately
 	assertEquals(ran, true);
 });

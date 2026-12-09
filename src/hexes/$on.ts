@@ -33,10 +33,7 @@ export type { $OnOptions };
 export function $on<
 	TDetail extends unknown | never = never,
 	TEvent = [TDetail] extends [never] ? Event : CustomEvent<TDetail>,
->(
-	element: EventTarget,
-	options: Omit<$OnOptions<TDetail, TEvent>, 'signal'>,
-): void {
+>(element: EventTarget, options: Omit<$OnOptions<TDetail, TEvent>, 'signal'>): void {
 	const signal = $bewitch(element);
 	$onCharm(element, { ...options, signal });
 }

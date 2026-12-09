@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assert, assertEquals, assertStrictEquals } from '@std/assert';
+import { assert, assertEquals, assertStrictEquals } from '../_test/assert.ts';
 import { $mut } from './$mut.ts';
 
 test('$mut observes the given node when it is an element', async () => {

@@ -57,18 +57,12 @@ function collectParts(root: ParentNode, into: Set<string>): void {
  * }
  * ```
  */
-export function $shdw(
-	component: Element,
-	html?: HTMLTemplateElement | string,
-): ShadowRoot {
+export function $shdw(component: Element, html?: HTMLTemplateElement | string): ShadowRoot {
 	$bewitch(component);
 
 	if (typeof html === 'string') html = $template(component, html);
 
-	const store = grimoire<$ShdwGrimoire>(
-		component as GrimoireElement,
-		$SHDW_GRIMOIRE_SYMBOL,
-	);
+	const store = grimoire<$ShdwGrimoire>(component as GrimoireElement, $SHDW_GRIMOIRE_SYMBOL);
 	const firstCall = store.parts === undefined;
 	store.parts ??= new Set();
 
@@ -100,10 +94,7 @@ export function $shdw(
  * @returns The set of tracked parts, or undefined if $shdw has not run on this element.
  */
 $shdw.parts = (element: Element): ReadonlySet<string> | undefined =>
-	grimoire<$ShdwGrimoire>(
-		element as GrimoireElement,
-		$SHDW_GRIMOIRE_SYMBOL,
-	).parts;
+	grimoire<$ShdwGrimoire>(element as GrimoireElement, $SHDW_GRIMOIRE_SYMBOL).parts;
 
 /**
  * Returns the element's shadow root, or null if none is attached (or
@@ -124,10 +115,7 @@ $shdw.root = (element: Element): ShadowRoot | null => element.shadowRoot;
 $shdw.propagate = (element: Element): void => propagate(element);
 
 function propagate(element: Element): void {
-	const parts = grimoire<$ShdwGrimoire>(
-		element as GrimoireElement,
-		$SHDW_GRIMOIRE_SYMBOL,
-	).parts;
+	const parts = grimoire<$ShdwGrimoire>(element as GrimoireElement, $SHDW_GRIMOIRE_SYMBOL).parts;
 	if (!parts || !parts.size) return;
 
 	// Walk up to find the enclosing root. We avoid getRootNode() because

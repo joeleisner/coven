@@ -1,12 +1,11 @@
 import { test } from '../_test/setup.ts';
-import { assert, assertEquals } from '@std/assert';
+import { assert, assertEquals } from '../_test/assert.ts';
 import { $attr } from './$attr.ts';
 import { grimoire, type GrimoireElement } from '../grimoire.ts';
 
 test('$attr binds property to attribute', () => {
 	const el = document.createElement('div');
 	$attr(el, { name: 'data-flag', value: false });
-	// deno-lint-ignore no-explicit-any
 	(el as any)['data-flag'] = true;
 	assertEquals(el.getAttribute('data-flag'), '');
 });
@@ -29,7 +28,6 @@ test('$attr writes an audit slot to the grimoire', () => {
 test('$attr accepts an SVGElement target (Element widening)', () => {
 	const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 	$attr(el, { name: 'data-flag', value: false });
-	// deno-lint-ignore no-explicit-any
 	(el as any)['data-flag'] = true;
 	assertEquals(el.getAttribute('data-flag'), '');
 });
@@ -84,7 +82,9 @@ test('$attr still fires the callback again on a later property change', () => {
 			calls.push([newValue, oldValue]);
 		},
 	});
-	// deno-lint-ignore no-explicit-any
 	(el as any).count = 1;
-	assertEquals(calls, [[0, 0], [1, 0]]);
+	assertEquals(calls, [
+		[0, 0],
+		[1, 0],
+	]);
 });

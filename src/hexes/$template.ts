@@ -42,10 +42,7 @@ type $TemplateGrimoire = {
  * }
  * ```
  */
-export function $template(
-	element: Element,
-	html: string,
-): HTMLTemplateElement {
+export function $template(element: Element, html: string): HTMLTemplateElement {
 	$bewitch(element);
 
 	const store = grimoire.shared<$TemplateGrimoire>(
@@ -68,13 +65,9 @@ export function $template(
  * @param element - The element whose class cache should be returned.
  * @returns The cache map, or undefined if no template has been registered yet.
  */
-$template.cache = (
-	element: Element,
-): Map<string, HTMLTemplateElement> | undefined =>
-	grimoire.shared<$TemplateGrimoire>(
-		element as GrimoireElement,
-		$TEMPLATE_GRIMOIRE_SYMBOL,
-	).templates;
+$template.cache = (element: Element): Map<string, HTMLTemplateElement> | undefined =>
+	grimoire.shared<$TemplateGrimoire>(element as GrimoireElement, $TEMPLATE_GRIMOIRE_SYMBOL)
+		.templates;
 
 /**
  * Returns a fresh cloned DocumentFragment from the cached template.
@@ -83,9 +76,7 @@ $template.cache = (
  * @param html - The HTML string to parse.
  * @returns A cloned DocumentFragment ready to append.
  */
-$template.clone = (
-	element: Element,
-	html: string,
-): DocumentFragment => $template(element, html).content.cloneNode(true) as DocumentFragment;
+$template.clone = (element: Element, html: string): DocumentFragment =>
+	$template(element, html).content.cloneNode(true) as DocumentFragment;
 
 export default $template;

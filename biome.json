@@ -1,0 +1,22 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+	"files": {
+		"includes": ["src/**/*.ts", "scripts/**", "*.json", "*.ts", "!src/_playground/*.css"]
+	},
+	"formatter": { "indentStyle": "tab", "lineWidth": 100 },
+	"javascript": { "formatter": { "quoteStyle": "single", "semicolons": "always" } },
+	"assist": { "actions": { "source": { "organizeImports": "off" } } },
+	"linter": {
+		"rules": {
+			"preset": "recommended",
+			"style": { "noNonNullAssertion": "off" },
+			"suspicious": {
+				"noExplicitAny": "off",
+				"useIterableCallbackReturn": "off",
+				"noShadowRestrictedNames": "off"
+			},
+			"complexity": { "useOptionalChain": "off", "useArrowFunction": "off" },
+			"correctness": { "noVoidTypeReturn": "off" }
+		}
+	}
+}

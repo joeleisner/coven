@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assert } from '@std/assert';
+import { assert } from '../_test/assert.ts';
 import { $error, COVEN_ERROR_NAME } from './$error.ts';
 
 test('$error throws a CovenError with [tagname]: prefix', () => {

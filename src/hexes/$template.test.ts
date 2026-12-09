@@ -1,5 +1,10 @@
 import { test } from '../_test/setup.ts';
-import { assert, assertEquals, assertNotStrictEquals, assertStrictEquals } from '@std/assert';
+import {
+	assert,
+	assertEquals,
+	assertNotStrictEquals,
+	assertStrictEquals,
+} from '../_test/assert.ts';
 import { $template } from './$template.ts';
 import { $bewitch } from './$bewitch.ts';
 
@@ -82,8 +87,5 @@ test('$template hex bewitches the element (all hexes guarantee this)', () => {
 	customElements.define(name, T);
 	const el = document.createElement(name);
 	$template(el, '<i></i>');
-	assert(
-		$bewitch.signal(el) !== undefined,
-		'element should be bewitched after $template hex',
-	);
+	assert($bewitch.signal(el) !== undefined, 'element should be bewitched after $template hex');
 });

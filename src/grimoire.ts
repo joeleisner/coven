@@ -87,8 +87,4 @@ export function grimoire<TInterface extends Record<string, unknown>>(
 grimoire.shared = <TInterface extends Record<string, unknown>>(
 	element: GrimoireElement,
 	type: symbol,
-): TInterface =>
-	readSlot<TInterface>(
-		element.constructor as unknown as GrimoireCarrier,
-		type,
-	);
+): TInterface => readSlot<TInterface>(element.constructor as unknown as GrimoireCarrier, type);

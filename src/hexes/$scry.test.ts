@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assert, assertEquals } from '@std/assert';
+import { assert, assertEquals } from '../_test/assert.ts';
 import { $scry } from './$scry.ts';
 
 test('$scry creates an IntersectionObserver', () => {

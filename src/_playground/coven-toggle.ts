@@ -10,10 +10,7 @@ $define(
 		declare open: boolean;
 
 		override setup(_signal: AbortSignal): void {
-			$shdw(
-				this,
-				`<button part="trigger">Hide</button><slot></slot>`,
-			);
+			$shdw(this, `<button part="trigger">Hide</button><slot></slot>`);
 		}
 
 		override connected(_signal: AbortSignal): void {

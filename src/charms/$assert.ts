@@ -20,11 +20,7 @@ import { $error } from './$error.ts';
  * $assert(el, el.isConnected, 'must be connected first');
  * ```
  */
-export function $assert(
-	element: Element,
-	condition: unknown,
-	message: string,
-): asserts condition {
+export function $assert(element: Element, condition: unknown, message: string): asserts condition {
 	if (typeof condition !== 'boolean') {
 		condition = Boolean(condition);
 	}

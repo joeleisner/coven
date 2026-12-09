@@ -1,11 +1,10 @@
-import { defineConfig } from 'vite';
-import deno from '@deno/vite-plugin';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-	plugins: [deno()],
 	resolve: {
-		alias: {
-			'@src': new URL('./src', import.meta.url).pathname,
-		},
+		alias: { '@src': new URL('./src', import.meta.url).pathname },
+	},
+	test: {
+		include: ['src/**/*.test.ts'],
 	},
 });

@@ -1,5 +1,5 @@
 import { test } from './_test/setup.ts';
-import { assert, assertEquals, assertStrictEquals } from '@std/assert';
+import { assert, assertEquals, assertStrictEquals } from './_test/assert.ts';
 import { grimoire, type GrimoireElement } from './grimoire.ts';
 
 const SLOT_A = Symbol('test-a');
