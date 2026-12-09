@@ -20,11 +20,7 @@ export type $MutValueMap = {
 /** Per-type callback signatures used by `$mut`. */
 export type $MutCallbacks = {
 	/** Fires with the attribute name, new value, and old value on each attribute change. */
-	attributes: (
-		attr: string,
-		newValue: string | null,
-		oldValue: string | null,
-	) => void;
+	attributes: (attr: string, newValue: string | null, oldValue: string | null) => void;
 	/** Fires with the updated child node list on each childList change. */
 	childList: (newValue: NodeListOf<ChildNode>) => void;
 	/** Fires with the new text content on each characterData change. */
@@ -52,9 +48,7 @@ export type $MutGrimoire = {
 };
 
 /** Configuration accepted by `$mut`. */
-export type $MutConfig<
-	TType extends keyof $MutValueMap = keyof $MutValueMap,
-> = {
+export type $MutConfig<TType extends keyof $MutValueMap = keyof $MutValueMap> = {
 	/** Which mutation type to observe (`'attributes'` | `'childList'` | `'characterData'`). */
 	type: TType;
 	/** Called on each observed mutation of this type. */
@@ -93,35 +87,17 @@ export type $MutConfig<
  * });
  * ```
  */
-export function $mut(
-	node: Node,
-	config: $MutConfig<'attributes'>,
-): MutationObserver;
+export function $mut(node: Node, config: $MutConfig<'attributes'>): MutationObserver;
 /** Observes `childList` mutations on `node` via a shared `MutationObserver`. */
-export function $mut(
-	node: Node,
-	config: $MutConfig<'childList'>,
-): MutationObserver;
+export function $mut(node: Node, config: $MutConfig<'childList'>): MutationObserver;
 /** Observes `characterData` mutations on `node` via a shared `MutationObserver`. */
-export function $mut(
+export function $mut(node: Node, config: $MutConfig<'characterData'>): MutationObserver;
+export function $mut<TType extends keyof $MutValueMap>(
 	node: Node,
-	config: $MutConfig<'characterData'>,
-): MutationObserver;
-export function $mut<
-	TType extends keyof $MutValueMap,
->(
-	node: Node,
-	{
-		type,
-		callback,
-		subtree = false,
-	}: $MutConfig<TType>,
+	{ type, callback, subtree = false }: $MutConfig<TType>,
 ): MutationObserver {
 	const signal = $bewitch(node);
-	const store = grimoire<$MutGrimoire>(
-		node as GrimoireElement,
-		$MUT_GRIMOIRE_SYMBOL,
-	);
+	const store = grimoire<$MutGrimoire>(node as GrimoireElement, $MUT_GRIMOIRE_SYMBOL);
 
 	store.listeners ??= {};
 	(store.listeners[type] as Set<$MutCallbacks[TType]>) ??= new Set();
@@ -140,9 +116,7 @@ export function $mut<
 					const target = mutation.target as Element;
 					const newValue = target.getAttribute(attrName);
 					const oldValue = mutation.oldValue;
-					callbacks.forEach(
-						(cb) => cb(attrName, newValue, oldValue),
-					);
+					callbacks.forEach((cb) => cb(attrName, newValue, oldValue));
 					break;
 				}
 				case 'childList': {
@@ -175,11 +149,15 @@ export function $mut<
 		characterDataOldValue: type === 'characterData',
 	});
 
-	signal.addEventListener('abort', () => {
-		if (store.listeners) delete store.listeners[type];
-		observer.disconnect();
-		store.observer = undefined;
-	}, { once: true });
+	signal.addEventListener(
+		'abort',
+		() => {
+			if (store.listeners) delete store.listeners[type];
+			observer.disconnect();
+			store.observer = undefined;
+		},
+		{ once: true },
+	);
 
 	return observer;
 }
@@ -192,10 +170,7 @@ export function $mut<
  * @returns The shared `MutationObserver`, or `undefined`.
  */
 $mut.observer = (node: Node): MutationObserver | undefined =>
-	grimoire<$MutGrimoire>(
-		node as GrimoireElement,
-		$MUT_GRIMOIRE_SYMBOL,
-	).observer;
+	grimoire<$MutGrimoire>(node as GrimoireElement, $MUT_GRIMOIRE_SYMBOL).observer;
 
 /**
  * Returns the `Set` of registered callbacks for a given mutation `type`
@@ -209,10 +184,7 @@ $mut.listeners = <TType extends keyof $MutValueMap>(
 	node: Node,
 	type: TType,
 ): Set<$MutCallbacks[TType]> | undefined => {
-	const store = grimoire<$MutGrimoire>(
-		node as GrimoireElement,
-		$MUT_GRIMOIRE_SYMBOL,
-	);
+	const store = grimoire<$MutGrimoire>(node as GrimoireElement, $MUT_GRIMOIRE_SYMBOL);
 	return store.listeners?.[type] as Set<$MutCallbacks[TType]> | undefined;
 };
 

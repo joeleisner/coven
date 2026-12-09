@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assert, assertEquals, assertNotStrictEquals } from '@std/assert';
+import { assert, assertEquals, assertNotStrictEquals } from '../_test/assert.ts';
 import { $soul } from './$soul.ts';
 import { $bewitch } from './$bewitch.ts';
 import { grimoire, type GrimoireElement } from '../grimoire.ts';

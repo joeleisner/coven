@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assertEquals, assertNotStrictEquals } from '@std/assert';
+import { assertEquals, assertNotStrictEquals } from '../_test/assert.ts';
 import { $template } from './$template.ts';
 
 test('$template charm creates an HTMLTemplateElement from an HTML string', () => {

@@ -1,5 +1,5 @@
 import { test } from './setup.ts';
-import { assert } from '@std/assert';
+import { assert } from './assert.ts';
 import { Familiar } from '../familiar.ts';
 import { grimoire } from '../grimoire.ts';
 import { $attr } from '../hexes/$attr.ts';
@@ -21,8 +21,7 @@ test('audit log shows every hex active on an element', () => {
 	customElements.define(name, Audited);
 	const el = document.createElement(name) as Audited;
 
-	const descriptions = Object.getOwnPropertySymbols(grimoire(el))
-		.map((s) => s.description);
+	const descriptions = Object.getOwnPropertySymbols(grimoire(el)).map((s) => s.description);
 
 	// $bewitch — Familiar's constructor calls $bewitch(this).
 	// $shdw    — writes its slot directly to the host grimoire.

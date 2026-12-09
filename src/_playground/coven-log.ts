@@ -28,9 +28,13 @@ $define(
 			});
 			this.#rebind(events);
 
-			signal.addEventListener('abort', () => {
-				this.#listenerCtrl?.abort();
-			}, { once: true });
+			signal.addEventListener(
+				'abort',
+				() => {
+					this.#listenerCtrl?.abort();
+				},
+				{ once: true },
+			);
 		}
 
 		#updateCap(value: number): void {

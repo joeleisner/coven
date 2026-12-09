@@ -57,25 +57,23 @@ export type $SoulOptions = {
  * });
  * ```
  */
-export function $soul(
-	element: EventTarget,
-	{ connected, disconnected }: $SoulOptions,
-): void {
+export function $soul(element: EventTarget, { connected, disconnected }: $SoulOptions): void {
 	const existing = $bewitch.signal(element);
 	const signal = existing?.aborted ? $bewitch.renew(element) : $bewitch(element);
 
-	const store = grimoire<$SoulGrimoire>(
-		element as GrimoireElement,
-		$SOUL_GRIMOIRE_SYMBOL,
-	);
+	const store = grimoire<$SoulGrimoire>(element as GrimoireElement, $SOUL_GRIMOIRE_SYMBOL);
 	store.bound = true;
 
-	$wake(element, () => {
-		connected?.(signal);
-		if (disconnected) {
-			signal.addEventListener('abort', disconnected, { once: true });
-		}
-	}, signal);
+	$wake(
+		element,
+		() => {
+			connected?.(signal);
+			if (disconnected) {
+				signal.addEventListener('abort', disconnected, { once: true });
+			}
+		},
+		signal,
+	);
 }
 
 export default $soul;

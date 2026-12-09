@@ -6,16 +6,13 @@ explicit, and inspired by Svelte's runes.
 
 ## Install
 
-Deno:
+Published on [JSR](https://jsr.io/@joeleisner/coven). Works in any
+runtime or bundler.
 
 ```bash
+npx jsr add @joeleisner/coven   # npm
+pnpm dlx jsr add @joeleisner/coven
 deno add jsr:@joeleisner/coven
-```
-
-Node (via JSR's npm bridge):
-
-```bash
-npx jsr add @joeleisner/coven
 ```
 
 ## Quick example (plain element)

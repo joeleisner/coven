@@ -14,10 +14,7 @@
  * $define('my-el', MyEl);
  * ```
  */
-export function $define(
-	name: string,
-	constructor: typeof HTMLElement,
-): void {
+export function $define(name: string, constructor: typeof HTMLElement): void {
 	if (!customElements.get(name)) {
 		customElements.define(name, constructor as unknown as CustomElementConstructor);
 	}

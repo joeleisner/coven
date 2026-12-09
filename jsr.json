@@ -1,0 +1,26 @@
+{
+	"name": "@joeleisner/coven",
+	"version": "0.5.0",
+	"license": "Apache-2.0",
+	"exports": {
+		".": "./src/mod.ts",
+		"./charms": "./src/charms/mod.ts",
+		"./hexes": "./src/hexes/mod.ts",
+		"./familiar": "./src/familiar.ts",
+		"./grimoire": "./src/grimoire.ts",
+		"./hexes/bewitch": "./src/hexes/$bewitch.ts",
+		"./hexes/attr": "./src/hexes/$attr.ts",
+		"./hexes/prop": "./src/hexes/$prop.ts",
+		"./hexes/mut": "./src/hexes/$mut.ts",
+		"./hexes/scry": "./src/hexes/$scry.ts",
+		"./hexes/shdw": "./src/hexes/$shdw.ts",
+		"./hexes/template": "./src/hexes/$template.ts",
+		"./hexes/on": "./src/hexes/$on.ts",
+		"./hexes/soul": "./src/hexes/$soul.ts",
+		"./hexes/morph": "./src/hexes/$morph.ts"
+	},
+	"publish": {
+		"include": ["src/**/*.ts", "README.md", "LICENSE", "jsr.json"],
+		"exclude": ["src/**/*.test.ts", "src/_playground/**", "src/_test/**"]
+	}
+}

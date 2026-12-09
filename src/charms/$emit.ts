@@ -25,9 +25,7 @@ const defaultEmitOptions: EventInit = {
  * $emit<{ id: number }>(el as HTMLElement, { name: 'click', detail: { id: 1 } });
  * ```
  */
-export function $emit<
-	TDetail extends unknown | never = never,
->(
+export function $emit<TDetail extends unknown | never = never>(
 	element: Element,
 	options: (EventInit | CustomEventInit<TDetail>) & { name?: string } = {},
 ): boolean {
@@ -37,9 +35,10 @@ export function $emit<
 		| EventInit
 		| CustomEventInit<TDetail>;
 
-	const event = 'detail' in merged
-		? new CustomEvent(type, merged as CustomEventInit<TDetail>)
-		: new Event(type, merged as EventInit);
+	const event =
+		'detail' in merged
+			? new CustomEvent(type, merged as CustomEventInit<TDetail>)
+			: new Event(type, merged as EventInit);
 
 	return element.dispatchEvent(event);
 }

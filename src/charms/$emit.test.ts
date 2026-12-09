@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assertEquals } from '@std/assert';
+import { assertEquals } from '../_test/assert.ts';
 import { $emit } from './$emit.ts';
 
 test('$emit dispatches an event named for the tag', () => {

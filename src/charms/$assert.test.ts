@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assertThrows } from '@std/assert';
+import { assertThrows } from '../_test/assert.ts';
 import { $assert } from './$assert.ts';
 
 test('$assert throws on falsey', () => {

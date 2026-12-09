@@ -52,13 +52,7 @@ export type $MorphConfig = ResizeObserverOptions & {
  * });
  * ```
  */
-export function $morph(
-	element: Element,
-	{
-		callback,
-		...init
-	}: $MorphConfig,
-): ResizeObserver {
+export function $morph(element: Element, { callback, ...init }: $MorphConfig): ResizeObserver {
 	const signal = $bewitch(element);
 	const store = grimoire<$MorphGrimoire>(element, $MORPH_GRIMOIRE_SYMBOL);
 
@@ -73,10 +67,14 @@ export function $morph(
 	store.observers.add(observer);
 	observer.observe(element, init);
 
-	signal.addEventListener('abort', () => {
-		observer.disconnect();
-		store.observers?.delete(observer);
-	}, { once: true });
+	signal.addEventListener(
+		'abort',
+		() => {
+			observer.disconnect();
+			store.observers?.delete(observer);
+		},
+		{ once: true },
+	);
 
 	return observer;
 }

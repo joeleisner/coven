@@ -54,13 +54,7 @@ export type $ScryConfig = IntersectionObserverInit & {
  * });
  * ```
  */
-export function $scry(
-	element: Element,
-	{
-		callback,
-		...init
-	}: $ScryConfig,
-): IntersectionObserver {
+export function $scry(element: Element, { callback, ...init }: $ScryConfig): IntersectionObserver {
 	const signal = $bewitch(element);
 	const store = grimoire<$ScryGrimoire>(element, $SCRY_GRIMOIRE_SYMBOL);
 
@@ -78,10 +72,14 @@ export function $scry(
 
 	observer.observe(element);
 
-	signal.addEventListener('abort', () => {
-		observer.disconnect();
-		store.observers?.delete(observer);
-	}, { once: true });
+	signal.addEventListener(
+		'abort',
+		() => {
+			observer.disconnect();
+			store.observers?.delete(observer);
+		},
+		{ once: true },
+	);
 
 	return observer;
 }

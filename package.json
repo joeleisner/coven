@@ -1,0 +1,49 @@
+{
+	"name": "@joeleisner/coven",
+	"version": "0.5.0",
+	"description": "A tiny set of runtime conveniences for building (or upgrading) web components.",
+	"license": "Apache-2.0",
+	"type": "module",
+	"sideEffects": [
+		"./src/_playground/*"
+	],
+	"exports": {
+		".": "./src/mod.ts",
+		"./charms": "./src/charms/mod.ts",
+		"./hexes": "./src/hexes/mod.ts",
+		"./familiar": "./src/familiar.ts",
+		"./grimoire": "./src/grimoire.ts",
+		"./hexes/bewitch": "./src/hexes/$bewitch.ts",
+		"./hexes/attr": "./src/hexes/$attr.ts",
+		"./hexes/prop": "./src/hexes/$prop.ts",
+		"./hexes/mut": "./src/hexes/$mut.ts",
+		"./hexes/scry": "./src/hexes/$scry.ts",
+		"./hexes/shdw": "./src/hexes/$shdw.ts",
+		"./hexes/template": "./src/hexes/$template.ts",
+		"./hexes/on": "./src/hexes/$on.ts",
+		"./hexes/soul": "./src/hexes/$soul.ts",
+		"./hexes/morph": "./src/hexes/$morph.ts"
+	},
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"preview": "vite preview",
+		"test": "vitest run",
+		"check": "tsc --noEmit",
+		"fmt": "biome format --write .",
+		"lint": "biome lint .",
+		"ci": "biome ci . && tsc --noEmit && vitest run && npm run sync:check && npm run publish:dry",
+		"sync:check": "node scripts/check-versions.mjs",
+		"publish:dry": "jsr publish --dry-run ",
+		"publish:release": "jsr publish"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2",
+		"@types/node": "^26.6.11",
+		"happy-dom": "^15",
+		"jsr": "^0.13",
+		"typescript": "^5.9",
+		"vite": "^7",
+		"vitest": "^3"
+	}
+}

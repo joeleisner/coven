@@ -9,10 +9,7 @@ type CovenErrorOptions = ErrorOptions & {
 };
 
 class CovenError extends Error {
-	constructor(
-		message: string,
-		{ prototype, ...options }: CovenErrorOptions = {},
-	) {
+	constructor(message: string, { prototype, ...options }: CovenErrorOptions = {}) {
 		super(message, options);
 		this.name = COVEN_ERROR_NAME;
 
@@ -41,10 +38,7 @@ class CovenError extends Error {
  * if (!el.isConnected) $error(el, 'must be connected first');
  * ```
  */
-export function $error(
-	component: Element,
-	message: string,
-): never {
+export function $error(component: Element, message: string): never {
 	message = `[${component.tagName.toLowerCase()}]: ${message}`;
 	throw new CovenError(message, {
 		prototype: component,

@@ -1,5 +1,5 @@
 import { test } from '../_test/setup.ts';
-import { assert, assertEquals } from '@std/assert';
+import { assert, assertEquals } from '../_test/assert.ts';
 import { $on } from './$on.ts';
 import { $bewitch } from './$bewitch.ts';
 import { grimoire, type GrimoireElement } from '../grimoire.ts';
@@ -20,10 +20,7 @@ test('$on hex registers a listener on the element', () => {
 test('$on hex bewitches the element', () => {
 	const el = document.createElement('div');
 	$on(el, { type: 'click', callback: () => {} });
-	assert(
-		$bewitch.signal(el) !== undefined,
-		'element should be bewitched after hex $on',
-	);
+	assert($bewitch.signal(el) !== undefined, 'element should be bewitched after hex $on');
 });
 
 test('$on hex forwards the element signal to addEventListener', () => {

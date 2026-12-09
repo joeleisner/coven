@@ -61,16 +61,9 @@ export type $PropConfig<TValue = unknown> = {
  * el.count = 1;
  * ```
  */
-export function $prop<
-	TValue = unknown,
->(
+export function $prop<TValue = unknown>(
 	element: Element,
-	{
-		name,
-		value: defaultValue,
-		callback,
-		readonly,
-	}: $PropConfig<TValue>,
+	{ name, value: defaultValue, callback, readonly }: $PropConfig<TValue>,
 ): TValue {
 	const signal = $bewitch(element);
 	const store = grimoire<$PropGrimoire>(element, $PROP_GRIMOIRE_SYMBOL);
@@ -78,7 +71,7 @@ export function $prop<
 	store.props ??= {};
 
 	const listener = callback
-		? ((newValue: unknown, oldValue: unknown) => callback(newValue as TValue, oldValue as TValue))
+		? (newValue: unknown, oldValue: unknown) => callback(newValue as TValue, oldValue as TValue)
 		: undefined;
 
 	store.props[name] = {
@@ -116,10 +109,7 @@ export function $prop<
  * Returns the names of every property bound to the element via $prop.
  */
 $prop.list = (element: Element): string[] => {
-	const store = grimoire<$PropGrimoire>(
-		element as GrimoireElement,
-		$PROP_GRIMOIRE_SYMBOL,
-	);
+	const store = grimoire<$PropGrimoire>(element as GrimoireElement, $PROP_GRIMOIRE_SYMBOL);
 	return Object.keys(store.props ?? {});
 };
 
@@ -127,14 +117,8 @@ $prop.list = (element: Element): string[] => {
  * Returns whether the named property was defined as readonly, or
  * undefined if no such property exists.
  */
-$prop.readonly = (
-	element: Element,
-	name: string,
-): boolean | undefined => {
-	const store = grimoire<$PropGrimoire>(
-		element as GrimoireElement,
-		$PROP_GRIMOIRE_SYMBOL,
-	);
+$prop.readonly = (element: Element, name: string): boolean | undefined => {
+	const store = grimoire<$PropGrimoire>(element as GrimoireElement, $PROP_GRIMOIRE_SYMBOL);
 	return store.props?.[name]?.readonly;
 };
 

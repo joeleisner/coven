@@ -42,14 +42,8 @@ type $BewitchGrimoire = {
  * $on(el, { type: 'click', callback: () => {}, signal });
  * ```
  */
-export function $bewitch(
-	node: EventTarget,
-	signal?: AbortSignal,
-): AbortSignal {
-	const store = grimoire<$BewitchGrimoire>(
-		node as GrimoireElement,
-		$BEWITCH_GRIMOIRE_SYMBOL,
-	);
+export function $bewitch(node: EventTarget, signal?: AbortSignal): AbortSignal {
+	const store = grimoire<$BewitchGrimoire>(node as GrimoireElement, $BEWITCH_GRIMOIRE_SYMBOL);
 	if (store.signal) return store.signal;
 
 	if (signal) {
@@ -71,10 +65,7 @@ export function $bewitch(
  * @returns The target's signal, or undefined.
  */
 $bewitch.signal = (node: EventTarget): AbortSignal | undefined =>
-	grimoire<$BewitchGrimoire>(
-		node as GrimoireElement,
-		$BEWITCH_GRIMOIRE_SYMBOL,
-	).signal;
+	grimoire<$BewitchGrimoire>(node as GrimoireElement, $BEWITCH_GRIMOIRE_SYMBOL).signal;
 
 /**
  * Aborts the controller owned by $bewitch. No-op for adopted signals.
@@ -82,10 +73,7 @@ $bewitch.signal = (node: EventTarget): AbortSignal | undefined =>
  * @param node - The target whose owned signal should be aborted.
  */
 $bewitch.abort = (node: EventTarget): void => {
-	const store = grimoire<$BewitchGrimoire>(
-		node as GrimoireElement,
-		$BEWITCH_GRIMOIRE_SYMBOL,
-	);
+	const store = grimoire<$BewitchGrimoire>(node as GrimoireElement, $BEWITCH_GRIMOIRE_SYMBOL);
 	store.controller?.abort();
 };
 
@@ -103,10 +91,7 @@ $bewitch.abort = (node: EventTarget): void => {
  * @returns The new signal.
  */
 $bewitch.renew = (node: EventTarget): AbortSignal => {
-	const store = grimoire<$BewitchGrimoire>(
-		node as GrimoireElement,
-		$BEWITCH_GRIMOIRE_SYMBOL,
-	);
+	const store = grimoire<$BewitchGrimoire>(node as GrimoireElement, $BEWITCH_GRIMOIRE_SYMBOL);
 	store.controller?.abort();
 	const controller = new AbortController();
 	store.controller = controller;
