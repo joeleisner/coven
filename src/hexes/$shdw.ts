@@ -47,8 +47,9 @@ function collectParts(root: ParentNode, into: Set<string>): void {
  * @see {@link $template}
  *
  * @example
- * ```ts ignore
- * import { Familiar, $shdw } from '@joeleisner/coven';
+ * ```ts
+ * import { Familiar } from '@joeleisner/coven';
+ * import { $shdw } from '@joeleisner/coven/hexes';
  *
  * class MyEl extends Familiar {
  * 	setup() {

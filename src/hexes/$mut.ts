@@ -77,10 +77,10 @@ export type $MutConfig<TType extends keyof $MutValueMap = keyof $MutValueMap> = 
  * @returns The shared `MutationObserver` for this node.
  *
  * @example
- * ```ts ignore
- * import { $mut } from '@joeleisner/coven';
+ * ```ts
+ * import { $mut } from '@joeleisner/coven/hexes';
  *
- * const el = document.querySelector('my-el')!;
+ * const el = document.createElement('my-el');
  * $mut(el, {
  * 	type: 'attributes',
  * 	callback: (attr, next) => console.log(attr, '=', next),
