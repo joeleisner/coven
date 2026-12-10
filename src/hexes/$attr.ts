@@ -42,8 +42,8 @@ export type $AttrConfig<TValue extends $AttrValue> = {
  * @see {@link $prop}
  *
  * @example
- * ```ts ignore
- * import { $attr } from '@joeleisner/coven';
+ * ```ts
+ * import { $attr } from '@joeleisner/coven/hexes';
  *
  * const el = document.createElement('my-el') as HTMLElement & { count: number };
  * $attr<number>(el, {

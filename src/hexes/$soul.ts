@@ -43,10 +43,10 @@ export type $SoulOptions = {
  * @returns Nothing.
  *
  * @example
- * ```ts ignore
+ * ```ts
  * import { hexes } from '@joeleisner/coven';
  *
- * const el = document.querySelector('div')!;
+ * const el = document.createElement('div');
  * hexes.$soul(el, {
  *   connected: (signal) => {
  *     // runs when DOM is ready

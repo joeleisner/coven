@@ -21,7 +21,7 @@ import { $soul } from './hexes/$soul.ts';
  * @see {@link $soul}
  *
  * @example
- * ```ts ignore
+ * ```ts
  * import { Familiar, charms } from '@joeleisner/coven';
  *
  * class MyButton extends Familiar {

@@ -20,7 +20,7 @@ export type { $OnOptions };
  * @see {@link $emit}
  *
  * @example
- * ```ts ignore
+ * ```ts
  * import { Familiar, hexes } from '@joeleisner/coven';
  *
  * class MyButton extends Familiar {

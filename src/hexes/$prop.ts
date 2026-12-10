@@ -49,8 +49,8 @@ export type $PropConfig<TValue = unknown> = {
  * @see {@link $attr}
  *
  * @example
- * ```ts ignore
- * import { $prop } from '@joeleisner/coven';
+ * ```ts
+ * import { $prop } from '@joeleisner/coven/hexes';
  *
  * const el = document.createElement('my-el') as HTMLElement & { count: number };
  * $prop<number>(el, {

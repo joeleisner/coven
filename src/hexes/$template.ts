@@ -31,8 +31,9 @@ type $TemplateGrimoire = {
  * @see {@link $shdw}
  *
  * @example
- * ```ts ignore
- * import { Familiar, $template } from '@joeleisner/coven';
+ * ```ts
+ * import { Familiar } from '@joeleisner/coven';
+ * import { $template } from '@joeleisner/coven/hexes';
  *
  * class MyEl extends Familiar {
  * 	setup() {

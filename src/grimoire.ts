@@ -48,7 +48,7 @@ function readSlot<TInterface extends Record<string, unknown>>(
  * @returns The full grimoire, or the typed slot when `type` is given.
  *
  * @example
- * ```ts ignore
+ * ```ts
  * import { grimoire } from '@joeleisner/coven';
  *
  * const SLOT = Symbol('demo');

@@ -31,11 +31,15 @@ class CovenError extends Error {
  * @see {@link $assert}
  *
  * @example
- * ```ts ignore
- * import { $error } from '@joeleisner/coven';
+ * ```ts
+ * import { $error } from '@joeleisner/coven/charms';
  *
  * const el = document.createElement('my-el');
- * if (!el.isConnected) $error(el, 'must be connected first');
+ * try {
+ * 	if (!el.isConnected) $error(el, 'must be connected first');
+ * } catch (error) {
+ * 	console.error(error);
+ * }
  * ```
  */
 export function $error(component: Element, message: string): never {

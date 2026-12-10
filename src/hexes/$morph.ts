@@ -43,10 +43,10 @@ export type $MorphConfig = ResizeObserverOptions & {
  * @returns The created `ResizeObserver`.
  *
  * @example
- * ```ts ignore
+ * ```ts
  * import { $morph } from '@joeleisner/coven/hexes/morph';
  *
- * const el = document.querySelector('my-el')! as HTMLElement;
+ * const el = document.createElement('my-el');
  * $morph(el, {
  * 	callback: (entries) => console.log(entries[0]?.contentRect),
  * });
