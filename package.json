@@ -30,9 +30,10 @@
 		"preview": "vite preview",
 		"test": "vitest run",
 		"check": "tsc --noEmit",
+		"check:docs": "node scripts/check-docs.mjs",
 		"fmt": "biome format --write .",
 		"lint": "biome lint .",
-		"ci": "biome ci . && tsc --noEmit && vitest run && npm run sync:check && npm run publish:dry",
+		"ci": "biome ci . && tsc --noEmit && npm run check:docs && vitest run && npm run sync:check && npm run publish:dry",
 		"sync:check": "node scripts/check-versions.mjs",
 		"publish:dry": "jsr publish --dry-run ",
 		"publish:release": "jsr publish"
