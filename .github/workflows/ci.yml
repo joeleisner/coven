@@ -17,6 +17,7 @@ jobs:
       - run: npm ci
       - run: npx biome ci .
       - run: npm run check
+      - run: npm run check:docs
       - run: npm test
       - run: npm run sync:check
       - run: npm run publish:dry
