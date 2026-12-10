@@ -13,10 +13,11 @@ import { $error } from './$error.ts';
  * @see {@link $error}
  *
  * @example
- * ```ts ignore
- * import { $assert } from '@joeleisner/coven';
+ * ```ts
+ * import { $assert } from '@joeleisner/coven/charms';
  *
  * const el = document.createElement('my-el');
+ * document.body.append(el);
  * $assert(el, el.isConnected, 'must be connected first');
  * ```
  */

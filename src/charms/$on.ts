@@ -36,10 +36,10 @@ export type $OnOptions<
  * @see {@link $emit}
  *
  * @example
- * ```ts ignore
- * import { $on } from '@joeleisner/coven';
+ * ```ts
+ * import { $on } from '@joeleisner/coven/charms';
  *
- * const el = document.querySelector('my-button')! as HTMLElement;
+ * const el = document.createElement('my-button');
  * $on<{ id: number }>(el, {
  * 	type: 'my-button',
  * 	callback: (event) => console.log(event.detail.id),

@@ -7,8 +7,9 @@
  * @param constructor - The html element constructor to define as a custom element.
  *
  * @example
- * ```ts ignore
- * import { Familiar, $define } from '@joeleisner/coven';
+ * ```ts
+ * import { Familiar } from '@joeleisner/coven';
+ * import { $define } from '@joeleisner/coven/charms';
  *
  * class MyEl extends Familiar {}
  * $define('my-el', MyEl);

@@ -34,10 +34,11 @@ type $BewitchGrimoire = {
  * @see {@link Familiar}
  *
  * @example
- * ```ts ignore
- * import { $bewitch, $on } from '@joeleisner/coven';
+ * ```ts
+ * import { $bewitch } from '@joeleisner/coven/hexes';
+ * import { $on } from '@joeleisner/coven/charms';
  *
- * const el = document.querySelector('button')! as HTMLElement;
+ * const el = document.createElement('button');
  * const signal = $bewitch(el);
  * $on(el, { type: 'click', callback: () => {}, signal });
  * ```

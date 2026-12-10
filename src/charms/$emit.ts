@@ -17,10 +17,10 @@ const defaultEmitOptions: EventInit = {
  * @see {@link $on}
  *
  * @example
- * ```ts ignore
- * import { $emit } from '@joeleisner/coven';
+ * ```ts
+ * import { $emit } from '@joeleisner/coven/charms';
  *
- * const el = document.querySelector('my-button')!;
+ * const el = document.createElement('my-button');
  * // dispatches 'my-button:click'
  * $emit<{ id: number }>(el as HTMLElement, { name: 'click', detail: { id: 1 } });
  * ```

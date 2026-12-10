@@ -44,10 +44,10 @@ export type $ScryConfig = IntersectionObserverInit & {
  * @returns The created `IntersectionObserver`.
  *
  * @example
- * ```ts ignore
- * import { $scry } from '@joeleisner/coven';
+ * ```ts
+ * import { $scry } from '@joeleisner/coven/hexes';
  *
- * const el = document.querySelector('my-el')! as HTMLElement;
+ * const el = document.createElement('my-el');
  * $scry(el, {
  * 	threshold: 0.5,
  * 	callback: (entries) => console.log(entries[0]?.isIntersecting),

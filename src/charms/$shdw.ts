@@ -37,10 +37,10 @@ function findDeclarativeTemplate(component: Element): HTMLTemplateElement | null
  * @see {@link $template}
  *
  * @example
- * ```ts ignore
+ * ```ts
  * import { charms } from '@joeleisner/coven';
  *
- * const el = document.querySelector('my-el')! as HTMLElement;
+ * const el = document.createElement('my-el');
  * charms.$shdw(el, '<button part="btn">click</button>');
  * ```
  */

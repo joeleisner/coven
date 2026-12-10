@@ -13,9 +13,10 @@
  * @see {@link $soul}
  *
  * @example
- * ```ts ignore
+ * ```ts
  * import { charms } from '@joeleisner/coven';
  *
+ * const el = document.createElement('my-el');
  * charms.$wake(el, () => {
  * 	// runs when DOM is ready
  * });

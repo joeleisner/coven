@@ -9,7 +9,7 @@
  * @see {@link $shdw}
  *
  * @example
- * ```ts ignore
+ * ```ts
  * import { charms } from '@joeleisner/coven';
  *
  * const tpl = charms.$template('<span>hi</span>');
